@@ -28,9 +28,16 @@ static inline bool is_valid_led(uint8_t led_num)
     return (led_num < LED_COUNT);//若led_num满足条件，则返回true，否则返回false
 }
 
-void led_on(uint8_t led_num);
-void led_off(uint8_t led_num);
-void onebyone_led_on(void);//作业二流水灯函数
+typedef struct
+{
+    uint16_t led_num;
+    uint16_t on_ms;
+    uint16_t off_ms;
+  
+} alarm_config;
+//定义结构体alarm_config
+
+void led_flow_run(alarm_config cfg);
 
 #ifdef __cplusplus
 }
