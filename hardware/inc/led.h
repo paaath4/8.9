@@ -7,6 +7,7 @@
 #define LED_H
 
 #include "stm32h7xx_hal.h"
+#include <stdbool.h>   /* 使用 bool 类型需要包含 stdbool.h 头文件 */
 
 #ifdef __cplusplus
 extern "C" {
