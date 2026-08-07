@@ -107,12 +107,9 @@ int main(void)
   while (1)
   {
     /* USER CODE END WHILE */
-
+   
     /* USER CODE BEGIN 3 */
-    led_on(0U);
-    HAL_Delay(250U);
-    led_off(0U);
-    HAL_Delay(250U);
+    onebyone_led_on();
   }
   /* USER CODE END 3 */
 }

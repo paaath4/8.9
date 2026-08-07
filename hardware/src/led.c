@@ -56,3 +56,19 @@ void led_off(uint8_t led_num)
             break;
     }
 }
+
+void onebyone_led_on(void)
+{
+    static uint8_t led_num = 0U;
+
+    led_on(led_num);
+    HAL_Delay(250U);
+    led_off(led_num);
+    HAL_Delay(250U);
+    led_num++;
+    if(led_num >= LED_COUNT)
+    {
+        led_num = 0U;
+    }
+  
+}//流水灯函数，从一号灯泡开始循环亮灯

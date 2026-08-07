@@ -30,6 +30,7 @@ static inline bool is_valid_led(uint8_t led_num)
 
 void led_on(uint8_t led_num);
 void led_off(uint8_t led_num);
+void onebyone_led_on(void);//作业二流水灯函数
 
 #ifdef __cplusplus
 }
