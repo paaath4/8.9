@@ -109,7 +109,10 @@ int main(void)
     /* USER CODE END WHILE */
    
     /* USER CODE BEGIN 3 */
-    onebyone_led_on();
+    alarm_config cfg = {3, 200, 500}; // 自定义流水灯配置
+
+    led_flow_run(cfg); // 调用封装好的流水灯函数
+  
   }
   /* USER CODE END 3 */
 }
