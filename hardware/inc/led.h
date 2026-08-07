@@ -18,10 +18,17 @@ extern "C" {
 #define LED2_PIN      GPIO_PIN_4
 #define LED3_PIN      GPIO_PIN_5
 #define LED4_PIN      GPIO_PIN_6
-
+#define LED_COUNT     4
 /* 种子工程先提供无参数版本，只操作 LED1；题目 1 将其扩展为带编号参数版本 */
-void led_on(void);
-void led_off(void);
+#define IS_VALID_LED(id) ( (id) < LED_COUNT)//作业一：宏定义做检查
+
+static inline bool is_valid_led(uint8_t led_num)
+{
+    return (led_num < LED_COUNT);//若led_num满足条件，则返回true，否则返回false
+}
+
+void led_on(uint8_t led_num);
+void led_off(uint8_t led_num);
 
 #ifdef __cplusplus
 }
