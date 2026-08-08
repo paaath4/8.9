@@ -429,6 +429,11 @@
               <FileType>1</FileType>
               <FilePath>../hardware/src/buzzer.c</FilePath>
             </File>
+            <File>
+              <FileName>remote_flow.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../hardware/src/remote_flow.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>

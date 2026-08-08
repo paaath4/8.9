@@ -56,6 +56,16 @@ static void led_off(uint8_t led_num)
     }
 }
 
+void led_set_mask(uint16_t pin_mask, GPIO_PinState state)
+{
+    HAL_GPIO_WritePin(LED_GPIO_PORT, pin_mask, state);
+}
+
+void led_toggle_mask(uint16_t pin_mask)
+{
+    HAL_GPIO_TogglePin(LED_GPIO_PORT, pin_mask);
+}
+
 static void blink (alarm_config cfg)
 {
     led_on(cfg.led_num);

@@ -22,8 +22,8 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include "led.h"
 #include "buzzer.h"
+#include "remote_flow.h"//新增的遥控流水灯头文件
 
 /* USER CODE END Includes */
 
@@ -109,10 +109,8 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-  alarm_config cfg = {3, 200, 500}; // 自定义流水灯配置
-
-  led_flow_run(cfg); // 调用封装好的流水灯函数
-  
+    remote_flow_run();   //根据 signal 的值播放对应模式的流水灯
+    signal = 2U;
   }
   /* USER CODE END 3 */
 }

@@ -21,6 +21,12 @@ extern "C" {
 #define LED_COUNT     4
 #define IS_VALID_LED(id) ( (id) <= LED_COUNT && (id) >= 1U )//宏定义函数检查参数是否合法，id在有效范围内返回真，否则返回假
 
+
+
+#define LED_LEFT  (LED1_PIN | LED2_PIN)//两两亮灯
+#define LED_RIGHT (LED3_PIN | LED4_PIN)
+#define LED_ALL   (LED1_PIN | LED2_PIN | LED3_PIN | LED4_PIN)//同时亮灯
+
 typedef struct
 {
     uint16_t led_num;
@@ -31,6 +37,9 @@ typedef struct
 //定义结构体alarm_config
 
 void led_flow_run(alarm_config cfg);
+//参考readme的两个函数
+void led_set_mask(uint16_t pin_mask, GPIO_PinState state);  //置为同一状态
+void led_toggle_mask(uint16_t pin_mask); //翻转                    
 
 /* 种子工程先提供无参数版本，只操作 LED1；题目 1 将其扩展为带编号参数版本 */
 
