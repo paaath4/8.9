@@ -55,3 +55,14 @@ void led_off(uint8_t led_num)
             break;
     }
 }
+
+void led_on_flow(void)
+{
+    for(uint8_t i = 1U; i <= LED_COUNT; i++)
+    {
+        led_on(i);
+        HAL_Delay(100U);
+        led_off(i);
+        HAL_Delay(100U);
+    }
+}//作业二：流水灯函数
