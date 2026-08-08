@@ -21,10 +21,19 @@ extern "C" {
 #define LED_COUNT     4
 #define IS_VALID_LED(id) ( (id) <= LED_COUNT && (id) >= 1U )//宏定义函数检查参数是否合法，id在有效范围内返回真，否则返回假
 
+typedef struct
+{
+    uint16_t led_num;
+    uint16_t on_ms;
+    uint16_t off_ms;
+  
+} alarm_config;
+//定义结构体alarm_config
+
+void led_flow_run(alarm_config cfg);
+
 /* 种子工程先提供无参数版本，只操作 LED1；题目 1 将其扩展为带编号参数版本 */
-void led_on(uint8_t led_num);
-void led_off(uint8_t led_num);
-void led_on_flow(void);
+
 
 #ifdef __cplusplus
 }

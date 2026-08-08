@@ -5,7 +5,7 @@
 #include "led.h"
 
 /* 点亮 LED1 */
-void led_on(uint8_t led_num)
+static void led_on(uint8_t led_num)
 {
     if(!IS_VALID_LED(led_num))//检查参数是否合法（是否为0，为0直接return返回，为1继续进行switch）
     {
@@ -31,7 +31,7 @@ void led_on(uint8_t led_num)
 }
 
 /* 熄灭 LED1 */
-void led_off(uint8_t led_num)
+static void led_off(uint8_t led_num)
 {
     if(!IS_VALID_LED(led_num))//检查参数是否合法（是否为0，为0直接return返回，为1继续进行switch）
     {
@@ -56,13 +56,20 @@ void led_off(uint8_t led_num)
     }
 }
 
-void led_on_flow(void)
+static void blink (alarm_config cfg)
 {
-    for(uint8_t i = 1U; i <= LED_COUNT; i++)
-    {
-        led_on(i);
-        HAL_Delay(100U);
-        led_off(i);
-        HAL_Delay(100U);
-    }
-}//作业二：流水灯函数
+    led_on(cfg.led_num);
+    HAL_Delay(cfg.on_ms);
+    led_off(cfg.led_num);
+    HAL_Delay(cfg.off_ms);
+   
+}//控制单颗LED的blink函数
+
+void led_flow_run(alarm_config cfg)
+  {
+     for (uint8_t i = 0U; i < LED_COUNT; i++)  
+      {
+          cfg.led_num = i;   //
+          blink(cfg);       
+      }
+  }//流水灯函数
