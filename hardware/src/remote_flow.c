@@ -5,6 +5,7 @@
 #include "remote_flow.h"
 #include "led.h"
 #include "stdbool.h"
+#include "buzzer.h"
 
 /* 全局信号，可在 main.c 手动赋值 0~3 切换模式 */
 int signal = IDLE;
@@ -41,6 +42,8 @@ uint8_t flow_timer_expired(flow_timer_t *t)
 static enum flow_mode current_mode_;       /* 当前正在播放的模式 */
 static enum flow_mode target_mode_;        /* signal 对应的目标模式 */
 static flow_timer_t  blink_timer_;         /* 模式内步进计时器 */
+static flow_timer_t  buzzer_timer_;//蜂鸣器计时器
+static uint16_t      buzzer_time_counter_ = 0U;
 static uint16_t      led_mark = 0U;        /* 当前亮的 LED 掩码 */
 static bool          is_entering_mode_ = true; /* 是否刚进入新模式，需要做进入动作 */
 
@@ -59,6 +62,7 @@ void remote_flow_run(void)
     if (current_mode_ != target_mode_)
     {
         led_set_mask(LED_ALL, GPIO_PIN_RESET);   /* 切模式前先把四颗 LED 全灭 */
+        buzzer_off();
         current_mode_ = target_mode_;
         is_entering_mode_ = true;
     }
@@ -68,7 +72,9 @@ void remote_flow_run(void)
     case IDLE:
         /* 空闲：四颗 LED 全灭，停在原地 */
         led_set_mask(LED_ALL, GPIO_PIN_RESET);
+        buzzer_off();
         flow_timer_stop(&blink_timer_);
+        flow_timer_stop(&buzzer_timer_);
         break;
 
     case FLOW_SEQ:
@@ -97,6 +103,7 @@ void remote_flow_run(void)
         if (is_entering_mode_)
         {
             flow_timer_start(&blink_timer_, 200U);
+            flow_timer_start(&buzzer_timer_, 100U);
             is_entering_mode_ = false;
             led_mark = LED1_PIN | LED2_PIN;
             led_set_mask(led_mark, GPIO_PIN_SET);
@@ -111,6 +118,19 @@ void remote_flow_run(void)
             }
             led_set_mask(led_mark, GPIO_PIN_SET);
         }
+        if (flow_timer_expired(&buzzer_timer_))
+        {
+            buzzer_time_counter_++;
+            if (buzzer_time_counter_ > 3U)
+            {
+                buzzer_on();
+                buzzer_time_counter_ = 0U;
+            }
+            else
+            {
+                buzzer_off();
+            }
+        }
         break;
 
     case FLOW_ALL:
@@ -118,6 +138,7 @@ void remote_flow_run(void)
         if (is_entering_mode_)
         {
             flow_timer_start(&blink_timer_, 400U);
+            flow_timer_start(&buzzer_timer_, 50U);
             is_entering_mode_ = false;
             led_mark = LED_ALL;
             led_set_mask(led_mark, GPIO_PIN_SET);
@@ -125,6 +146,20 @@ void remote_flow_run(void)
         if (flow_timer_expired(&blink_timer_))
         {
             led_toggle_mask(led_mark);
+        }
+        if (flow_timer_expired(&buzzer_timer_))
+        {
+            buzzer_time_counter_++;
+            if (buzzer_time_counter_ > 2U)
+            {
+                buzzer_on();
+                buzzer_time_counter_ = 0U;
+            }
+            else
+            {
+                buzzer_off();
+            }
+
         }
         break;
 
