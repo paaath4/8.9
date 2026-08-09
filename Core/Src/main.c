@@ -109,8 +109,9 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-    remote_flow_run();   //根据 signal 的值播放对应模式的流水灯
-    signal = 2U;
+    signal = 1U;
+    remote_flow_run();   //每轮调用一次，由计时器决定何时推进一步
+   
   }
   /* USER CODE END 3 */
 }
